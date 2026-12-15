@@ -10,15 +10,14 @@ import {Accordion} from './filters/accordion';
 import {UpdateTags} from './filters/updateTags';
 import {FilterMenu} from './filters/filterMenu';
 import {ViewTabs} from './filters/viewTabs';
-import {MapLeaflet} from './map-leaflet';
 import Swiper from 'swiper/bundle';
 import {SWIPER_DEFAULT_OPTIONS} from './swiper-config';
 
 /**
  * Application entrypoint
  */
-// Vérifiez et exécutez MapLeaflet uniquement sur la page spécifique
-if (typeof MapLeaflet === 'function') {
+if (document.getElementById('map') instanceof HTMLElement) {
+    const {MapLeaflet} = await import('./map-leaflet');
     MapLeaflet();
 }
 
