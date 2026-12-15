@@ -3,11 +3,12 @@
 set -eu
 
 source "$(dirname "$(realpath "${0}")")"/../global-vars.inc.bash
+source "${ROOT_PATH}"/bin/docker/interactive-parameter.inc.bash
 
 docker \
     exec \
-        --tty \
-        -w /var/www/html/bedrock/web/app/themes/labeps-theme \
+        ${DOCKER_INTERACTIVE_PARAMETER} \
+        --workdir /var/www/html/bedrock/web/app/themes/labeps-theme \
         lep-php \
-        wp acorn "${@:-}"
-exit 0
+        wp acorn \
+            "$@"

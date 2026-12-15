@@ -3,10 +3,11 @@
 set -eu
 
 source "$(dirname "$(realpath "${0}")")"/../global-vars.inc.bash
+source "${ROOT_PATH}"/bin/docker/interactive-parameter.inc.bash
 
 docker \
     exec \
-        --tty \
+        ${DOCKER_INTERACTIVE_PARAMETER} \
         lep-node \
-        yarn "${@:-}"
-exit 0
+        yarn \
+            "$@"

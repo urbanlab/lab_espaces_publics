@@ -1,4 +1,4 @@
-FROM node:lts
+FROM node:24
 WORKDIR /var/www/html/bedrock/web/app/themes/labeps-theme
 
 # Préparer caches et node_modules et ownership
