@@ -16,7 +16,7 @@ WORKDIR /app/bedrock/web/app/themes/labeps-theme
 
 RUN composer install --no-dev
 
-FROM node:lts as node
+FROM node:24 as node
 
 WORKDIR /app
 
